@@ -1,7 +1,7 @@
 ---
 import { GITHUB_CONTENT_SOURCE } from "../../data/consts";
 
-const { slug } = Astro.props;
+const { slug, lang = "en" } = Astro.props;
 ---
 
 <p class="mt-12 mb-10 text-sm">
@@ -11,8 +11,8 @@ const { slug } = Astro.props;
     rel="noopener noreferrer"
     class="text-zinc-500 underline decoration-[#3f3f46] underline-offset-4 transition-colors hover:text-[#eab308] hover:decoration-[#eab308]"
   >
-    Suggest an edit on GitHub
+    {lang === "vi" ? "Góp ý sửa bài trên GitHub" : "Suggest an edit on GitHub"}
     <span aria-hidden="true">↗</span>
-    <span class="sr-only">(opens in new tab)</span>
+    <span class="sr-only">{lang === "vi" ? "(mở trong tab mới)" : "(opens in new tab)"}</span>
   </a>
 </p>
