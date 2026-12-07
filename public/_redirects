@@ -3,3 +3,11 @@
 /blog/*     /writing/:splat   301
 /writing/metaverse-future.mdx    /writing/metaverse-future          301
 /writing/metaverse-future.mdx/*  /writing/metaverse-future/:splat   301
+/writing/tag/economics    /writing/tag/business     301
+/writing/tag/finance      /writing/tag/business     301
+/writing/tag/geopolitics  /writing/tag/history      301
+/writing/tag/society      /writing/tag/history      301
+/writing/tag/technology   /writing/tag/science      301
+/writing/tag/mobile       /writing/tag/programming  301
+/writing/tag/data         /writing/tag/programming  301
+/writing/tag/tools        /writing/tag/ai           301

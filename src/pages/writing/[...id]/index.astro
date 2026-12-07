@@ -5,7 +5,7 @@ import Layout from "@/layouts/Layout.astro";
 import type { CollectionEntry } from "astro:content";
 import { AUTHOR_NAME } from "../../../../data/consts";
 import { getCollection, render } from "astro:content";
-import { format } from "date-fns";
+import { formatPostDate, readingTimeLabel } from "@/lib/i18n";
 import getReadingTime from "reading-time";
 import { getModifiedDate } from "@/lib/post-dates";
 import EditOnGithub from "../../../components/EditOnGithub.astro";
@@ -43,14 +43,19 @@ function getPrevPost() {
 }
 
 const nextPost = getNextPost();
-const relatedPosts = getRelatedPosts(post, await getCollection("writing"));
+const relatedPosts = getRelatedPosts(post, await getCollection("writing"), { lang: postLang });
 const prevPost = getPrevPost();
 
 const { Content, headings } = await render(post);
 // Only long posts get a table of contents.
-const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const tocHeadings = headings
+  .filter((h) => h.depth === 2 || h.depth === 3)
+  // The footnotes heading is generated in English by the Markdown pipeline.
+  .map((h) => (h.slug === "footnote-label" && postLang === "vi" ? { ...h, text: "Chú thích" } : h));
 const showToc = tocHeadings.filter((h) => h.depth === 2).length >= 4;
-const minutesRead = post.body ? getReadingTime(post.body).text : undefined;
+const minutesRead = post.body
+  ? readingTimeLabel(getReadingTime(post.body).minutes, postLang)
+  : undefined;
 const tocLabel = postLang === "vi" ? "Mục lục" : "On this page";
 
 const modifiedTime = getModifiedDate(post).toISOString();
@@ -178,7 +183,7 @@ let slug = Array.isArray(Astro.params.id)
               class="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-zinc-500 lg:hidden"
             >
               <time datetime={post.data.date.toISOString()} title={post.data.date.toISOString()}>
-                {format(post.data.date, "MMM dd, yyyy")}
+                {formatPostDate(post.data.date, postLang)}
               </time>
               {
                 post.data.updated && (
@@ -187,7 +192,7 @@ let slug = Array.isArray(Astro.params.id)
                     <span>
                       {postLang === "vi" ? "Cập nhật" : "Updated"}{" "}
                       <time datetime={post.data.updated.toISOString()}>
-                        {format(post.data.updated, "MMM dd, yyyy")}
+                        {formatPostDate(post.data.updated, postLang)}
                       </time>
                     </span>
                   </>
@@ -244,7 +249,7 @@ let slug = Array.isArray(Astro.params.id)
           </div>
         </article>
 
-        <EditOnGithub slug={slug} />
+        <EditOnGithub slug={slug} lang={postLang} />
 
         {
           relatedPosts.length > 0 && (
@@ -300,7 +305,7 @@ let slug = Array.isArray(Astro.params.id)
               <dt class="text-xs text-zinc-600">{postLang === "vi" ? "Ngày đăng" : "Published"}</dt>
               <dd class="text-zinc-300">
                 <time datetime={post.data.date.toISOString()} title={post.data.date.toISOString()}>
-                  {format(post.data.date, "MMM dd, yyyy")}
+                  {formatPostDate(post.data.date, postLang)}
                 </time>
               </dd>
             </div>
@@ -310,7 +315,7 @@ let slug = Array.isArray(Astro.params.id)
                   <dt class="text-xs text-zinc-600">{postLang === "vi" ? "Cập nhật" : "Updated"}</dt>
                   <dd class="text-zinc-300">
                     <time datetime={post.data.updated.toISOString()}>
-                      {format(post.data.updated, "MMM dd, yyyy")}
+                      {formatPostDate(post.data.updated, postLang)}
                     </time>
                   </dd>
                 </div>

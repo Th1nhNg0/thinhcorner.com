@@ -3,12 +3,16 @@ import Container from "@/components/Container.astro";
 import Layout from "@/layouts/Layout.astro";
 import TimelineItem from "@/components/blog/TimelineItem.astro";
 import { Image } from "astro:assets";
+import { format } from "date-fns";
 import YouTubeEmbed from "@/components/YouTubeEmbed.astro";
 import imgWebdev2022 from "@/assets/timeline/webdev2022.jpg";
 import imgHcmus from "@/assets/timeline/hcmus.jpg";
 import imgOlp from "@/assets/timeline/olp.jpg";
 import imgCpnh from "@/assets/timeline/cpnh.jpg";
 import imgVts from "@/assets/timeline/vts.jpg";
+
+// Bump this whenever the "now" entry changes.
+const updated = new Date("2026-12-07");
 ---
 
 <Layout
@@ -30,10 +34,13 @@ import imgVts from "@/assets/timeline/vts.jpg";
     <header class="page-header">
       <h1 class="page-title">Now & then</h1>
       <p class="page-intro">What I’m doing now, and everything that came before it, back to the Big Bang.</p>
+      <p class="mt-3 text-sm text-zinc-500">
+        Last updated <time datetime={updated.toISOString().slice(0, 10)}>{format(updated, "MMM d, yyyy")}</time>
+      </p>
     </header>
     <ol class="timeline">
       <TimelineItem title="What am I doing now?" time="now">
-        <p>Wrapping up the last stretch of my MBA at UEH.</p>
+        <p>Waiting for my MBA defense date at UEH.</p>
         <p>
           Building small games and tools with AI coding agents. The latest ones are on the{" "}
           <a href="/projects">projects page</a>.

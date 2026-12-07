@@ -3,7 +3,7 @@ title: "Chủ quyền biên giới AI - Chiến lược của NVIDIA"
 date: "2024-12-10"
 description: "Chiến lược chủ quyền AI của NVIDIA: dữ liệu thành biên giới mới, “nhà máy AI” biến dữ liệu thô thành giá trị, và vị trí của Việt Nam trong cuộc chơi."
 lang: "vi"
-tags: ["ai", "geopolitics"]
+tags: ["ai", "business"]
 ---
 
 **Ngắn gọn:** Những dữ liệu, kiến thức, ký ức, thông tin... của một quần thể cư dân quốc gia rồi sẽ trở thành thứ "chủ quyền" mới trong thời đại của AI. Và chiến lược của NVIDIA là đi tắt đón đầu trong định hình tương lai đó.
